@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Password Strength Checker</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .gradient-bg {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+        .card-glass {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border: none;
+            border-radius: 15px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+        }
+        .password-tips {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-weight: 600;
+        }
+        .btn-gradient {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border: none;
+            color: white;
+            transition: all 0.3s ease;
+        }
+        .btn-gradient:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+        .feature-icon {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 15px;
+        }
+        .feature-icon i {
+            color: white;
+            font-size: 1.2rem;
+        }
+    </style>
+</head>
+<body class="gradient-bg">
+    <div class="container py-5">
+        <div class="row justify-content-center">
+            <div class="col-lg-8">
+                <!-- Header -->
+                <div class="text-center mb-5">
+                    <h1 class="text-white display-4 fw-bold mb-3">
+                        <i class="fas fa-shield-alt me-3"></i>
+                        Password Strength Checker
+                    </h1>
+                    <p class="text-white-50 lead">Check your password security in real-time with advanced analysis</p>
+                </div>
+
+                <!-- Main Card -->
+                <div class="card card-glass">
+                    <div class="card-body p-5">
+                        <form action="/check" method="post" class="needs-validation" novalidate>
+                            <div class="row">
+                                <div class="col-md-6 mb-4">
+                                    <label class="form-label fw-semibold">👤 Username</label>
+                                    <input name="username" type="text" class="form-control form-control-lg" 
+                                           required placeholder="Enter your username">
+                                    <div class="form-text">This will be stored securely in our database</div>
+                                </div>
+                                <div class="col-md-6 mb-4">
+                                    <label class="form-label fw-semibold">🔒 Password</label>
+                                    <input name="password" id="password" type="password" 
+                                           class="form-control form-control-lg" required 
+                                           placeholder="Enter your password">
+                                </div>
+                            </div>
+
+                            <!-- Password Tips -->
+                            <div class="alert alert-info border-0 mb-4">
+                                <h6 class="alert-heading mb-2">
+                                    <i class="fas fa-lightbulb me-2"></i>Password Tips
+                                </h6>
+                                <div class="row text-center">
+                                    <div class="col-6 col-md-3 mb-2">
+                                        <small class="password-tips">8+ Characters</small>
+                                    </div>
+                                    <div class="col-6 col-md-3 mb-2">
+                                        <small class="password-tips">Upper & Lowercase</small>
+                                    </div>
+                                    <div class="col-6 col-md-3 mb-2">
+                                        <small class="password-tips">Numbers (0-9)</small>
+                                    </div>
+                                    <div class="col-6 col-md-3 mb-2">
+                                        <small class="password-tips">Special Characters</small>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Buttons -->
+                            <div class="d-grid gap-2 d-md-flex justify-content-md-center">
+                                <button class="btn btn-gradient btn-lg px-5">
+                                    <i class="fas fa-search me-2"></i>Check Strength
+                                </button>
+                                <a href="/users" class="btn btn-outline-primary btn-lg px-5">
+                                    <i class="fas fa-database me-2"></i>View Stored Entries
+                                </a>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Features -->
+                <div class="row mt-5 text-center">
+                    <div class="col-md-4 mb-4">
+                        <div class="feature-icon">
+                            <i class="fas fa-lock"></i>
+                        </div>
+                        <h5 class="text-white">BCrypt Encryption</h5>
+                        <p class="text-white-50">Passwords are securely hashed using industry-standard BCrypt</p>
+                    </div>
+                    <div class="col-md-4 mb-4">
+                        <div class="feature-icon">
+                            <i class="fas fa-database"></i>
+                        </div>
+                        <h5 class="text-white">H2 Database</h5>
+                        <p class="text-white-50">In-memory database for fast and secure data storage</p>
+                    </div>
+                    <div class="col-md-4 mb-4">
+                        <div class="feature-icon">
+                            <i class="fas fa-chart-line"></i>
+                        </div>
+                        <h5 class="text-white">Smart Analysis</h5>
+                        <p class="text-white-50">Advanced algorithm evaluates multiple password factors</p>
+                    </div>
+                </div>
+
+                <!-- Footer -->
+                <div class="text-center mt-4">
+                    <p class="text-white-50">
+                        <i class="fas fa-code me-2"></i>
+                        Built with Java Spring Boot • H2 Database • BCrypt Encryption
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html> 

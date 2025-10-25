@@ -1,0 +1,5 @@
+com\example\passwordchecker\model\UserEntity.class
+com\example\passwordchecker\controller\WebController.class
+com\example\passwordchecker\repository\UserRepository.class
+com\example\passwordchecker\PasswordCheckerApplication.class
+com\example\passwordchecker\service\PasswordService.class

@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Password Analysis Result</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .gradient-bg {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+        .card-glass {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border: none;
+            border-radius: 15px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+        }
+        .strength-badge {
+            font-size: 1.1rem;
+            padding: 0.5rem 1.5rem;
+            border-radius: 25px;
+        }
+        .score-circle {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            font-weight: bold;
+            margin: 0 auto;
+            border: 4px solid;
+        }
+        .btn-gradient {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border: none;
+            color: white;
+        }
+        .hash-box {
+            font-family: 'Courier New', monospace;
+            font-size: 0.8rem;
+            background: #f8f9fa;
+            border: 1px solid #dee2e6;
+            border-radius: 5px;
+            padding: 10px;
+        }
+    </style>
+</head>
+<body class="gradient-bg">
+    <div class="container py-5">
+        <div class="row justify-content-center">
+            <div class="col-lg-8">
+                <div class="card card-glass">
+                    <div class="card-body p-5">
+                        <!-- Header -->
+                        <div class="text-center mb-4">
+                            <h2 class="card-title mb-3">
+                                <i class="fas fa-chart-bar me-2"></i>
+                                Password Analysis Result
+                            </h2>
+                            <p class="text-muted">Analysis for user: <strong th:text="${username}">User</strong></p>
+                        </div>
+
+                        <!-- Score Display -->
+                        <div class="row align-items-center mb-4">
+                            <div class="col-md-6 text-center">
+                                <!-- Fixed conditional classes -->
+                                <div th:class="${score >= 5} ? 'score-circle border-success text-success' : 
+                                              (${score >= 3} ? 'score-circle border-warning text-warning' : 
+                                              'score-circle border-danger text-danger')">
+                                    <span th:text="${score}">0</span>/6
+                                </div>
+                                <p class="mt-2 fw-semibold">Strength Score</p>
+                            </div>
+                            <div class="col-md-6">
+                                <h4>Strength Level:</h4>
+                                <!-- Fixed conditional badges -->
+                                <span th:if="${score <= 1}" 
+                                      class="strength-badge bg-danger text-white">Very Weak</span>
+                                <span th:if="${score == 2}" 
+                                      class="strength-badge bg-warning text-dark">Weak</span>
+                                <span th:if="${score == 3 or score == 4}" 
+                                      class="strength-badge bg-info text-white">Moderate</span>
+                                <span th:if="${score == 5}" 
+                                      class="strength-badge bg-success text-white">Strong</span>
+                                <span th:if="${score >= 6}" 
+                                      class="strength-badge bg-primary text-white">Very Strong</span>
+                            </div>
+                        </div>
+
+                        <!-- BCrypt Hash -->
+                        <div class="mb-4">
+                            <label class="form-label fw-semibold">
+                                <i class="fas fa-fingerprint me-2"></i>Security Hash
+                            </label>
+                            <div class="hash-box">
+                                <span th:text="${hash}">hash</span>
+                            </div>
+                            <div class="form-text text-success">
+                                <i class="fas fa-shield-alt me-1"></i>
+                                <span th:if="${hash.startsWith('$2a$')}">Password successfully encrypted using BCrypt algorithm</span>
+                                <span th:if="${not hash.startsWith('$2a$')}">Using simulated hash </span>
+                            </div>
+                        </div>
+
+                        <!-- Recommendations -->
+                        <div th:if="${score < 5}" class="alert alert-warning">
+                            <h6><i class="fas fa-exclamation-triangle me-2"></i>Recommendations</h6>
+                            <ul class="mb-0">
+                                <li th:if="${score < 3}">Use at least 8 characters</li>
+                                <li th:if="${score < 4}">Include both uppercase and lowercase letters</li>
+                                <li th:if="${score < 4}">Add numbers and special characters</li>
+                                <li th:if="${score < 5}">Consider using a longer password (12+ characters)</li>
+                            </ul>
+                        </div>
+
+                        <div th:if="${score >= 5}" class="alert alert-success">
+                            <h6><i class="fas fa-check-circle me-2"></i>Excellent!</h6>
+                            Your password meets strong security standards. Keep it safe!
+                        </div>
+
+                        <!-- Action Buttons -->
+                        <div class="d-grid gap-2 d-md-flex justify-content-md-center mt-4">
+                            <a href="/" class="btn btn-gradient btn-lg px-5">
+                                <i class="fas fa-arrow-left me-2"></i>Check Another Password
+                            </a>
+                            <a href="/users" class="btn btn-outline-primary btn-lg px-5">
+                                <i class="fas fa-database me-2"></i>View Database
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
